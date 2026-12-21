@@ -453,6 +453,43 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
 .splash-name span{color:var(--red)}
 #splash.gone{opacity:0;pointer-events:none}
 @keyframes splashPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* glacier-water fluid spring animations */
+.view.on{animation:viewIn .55s cubic-bezier(.22,1.36,.36,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.post{animation:cardIn .65s cubic-bezier(.22,1.3,.36,1) both}
+.post:nth-child(2){animation-delay:.06s}.post:nth-child(3){animation-delay:.12s}
+.post:nth-child(4){animation-delay:.18s}.post:nth-child(5){animation-delay:.24s}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+.stories .story{animation:storyIn .6s cubic-bezier(.34,1.56,.64,1) both}
+.stories .story:nth-child(2){animation-delay:.05s}.stories .story:nth-child(3){animation-delay:.1s}
+.stories .story:nth-child(4){animation-delay:.15s}.stories .story:nth-child(5){animation-delay:.2s}
+.stories .story:nth-child(6){animation-delay:.25s}.stories .story:nth-child(7){animation-delay:.3s}
+@keyframes storyIn{from{opacity:0;transform:translateY(18px) scale(.8)}to{opacity:1;transform:none}}
+.story .ring,.highlight .ring{position:relative;overflow:hidden}
+.story .ring::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-120%);animation:glacierShine 3.6s ease-in-out infinite}
+@keyframes glacierShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.glass{backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+#bottomNav{transition:transform .5s cubic-bezier(.34,1.4,.64,1),background .4s}
+#bottomNav button{transition:transform .45s cubic-bezier(.34,1.8,.64,1),color .3s}
+#bottomNav button.on{transform:translateY(-3px) scale(1.08)}
+#bottomNav .create-fab .nav-ico{transition:transform .45s cubic-bezier(.34,1.8,.64,1)}
+#bottomNav .create-fab:active .nav-ico{transform:scale(.82) rotate(90deg)}
+.icon-btn,.pill-btn,.follow-btn,.menu-item,.list-row{transition:transform .4s cubic-bezier(.34,1.7,.64,1),box-shadow .3s}
+.icon-btn:active,.pill-btn:active,.follow-btn:active{transform:scale(.9)}
+.post-media img,.grid-cell img{animation:imgIn .8s ease both}
+@keyframes imgIn{from{opacity:.35;transform:scale(1.04)}to{opacity:1;transform:none}}
+.like-btn.liked,.reel-rail .liked svg{animation:heartPop .5s cubic-bezier(.34,2.2,.64,1)}
+@keyframes heartPop{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+.sheet{animation:sheetUp .55s cubic-bezier(.22,1.25,.36,1)}
+@keyframes sheetUp{from{transform:translateY(70px);opacity:.4}to{transform:none;opacity:1}}
+.toast{animation:toastIn .5s cubic-bezier(.34,1.6,.64,1)}
+@keyframes toastIn{from{transform:translate(-50%,26px) scale(.92);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.avatar,.story img{transition:transform .45s cubic-bezier(.34,1.7,.64,1)}
+.story:active img{transform:scale(.9)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
