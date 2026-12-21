@@ -1229,7 +1229,7 @@ function showView(name, push) {
     $("#" + id).classList.toggle("on", k === name));
   $$("#bottomNav button").forEach(b =>
     b.classList.toggle("on", b.dataset.nav === name));
-  $("#topbar").style.display = name === "reels" ? "none" : "flex";
+  $("#topbar").style.display = (name === "reels" || name === "profile" || name === "user") ? "none" : "flex";
   document.body.classList.toggle("reels-mode", name === "reels");
   window.scrollTo(0, 0);
   if (name === "home") loadFeed();
