@@ -646,6 +646,21 @@ const SAMPLE_REELS = [
     caption:"Sample reel — your video can be here, tap ＋ and choose Reel. #create",
     author:{username:"instamed", full_name:"InstaMed Sample", avatar_url:null} }
 ];
+
+const SAMPLE_STORY_GROUPS = [
+  ["ananya.art","Ananya"],["rohan.rides","Rohan"],["meera.moves","Meera"],
+  ["kabir.eats","Kabir"],["priya.pixels","Priya"],["arjun.treks","Arjun"],
+  ["sana.styles","Sana"],["dev.frames","Dev"]
+].map(([username, name], i) => ({
+  author: { id:"sample-story-" + (i+1), username, full_name:name + " (Sample)",
+            avatar_url:"https://picsum.photos/seed/instamedface" + (i+1) + "/200/200",
+            sample:true },
+  items: [1,2].map(k => ({
+    id:"sample-story-" + (i+1) + "-" + k, sample:true,
+    media_url:"https://picsum.photos/seed/instamedstory" + (i+1) + "x" + k + "/720/1280",
+    created_at:new Date(Date.now() - (i+1)*36e5).toISOString()
+  }))
+}));
 const EMOJIS = ["😀","😂","🥰","😍","😎","🤔","😢","😡","👍","👏","🙏","🔥","❤️","💯","🎉","🌸","☕","⚽","🎵","📸","💊","🩺","🌿","✨"];
 
 let toastT = null;
@@ -1624,7 +1639,7 @@ async function loadStories() {
       (groups[s.user_id] = groups[s.user_id] ||
         { author:s.author, items:[] }).items.push(s);
     });
-  storyGroups = Object.values(groups).sort((a, b) => {
+  storyGroups = Object.values(groups).concat(SAMPLE_STORY_GROUPS).sort((a, b) => {
     if (a.author.id === me.id) return -1;
     if (b.author.id === me.id) return 1;
     const ac = closeFriends.has(a.author.id) ? 0 : 1;
@@ -1673,6 +1688,7 @@ function openStoryViewer(group, archiveItems) {
       (closeFriends.has(group.author.id)
         ? '<span style="background:var(--green);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800">Close friend</span>' : "") +
       '<span style="opacity:.75;font-size:13px">' + timeAgo(s.created_at) + "</span>" +
+      (group.author.sample ? '<span style="background:rgba(0,0,0,.55);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800">SAMPLE</span>' : "") +
       '<button id="storyClose" style="margin-left:auto;color:#fff;font-size:26px">✕</button></div>' +
       '<div class="media"><img src="' + esc(s.media_url) + '" alt="">' +
       '<button id="storyPrev" style="position:absolute;left:0;top:0;bottom:0;width:32%"></button>' +
