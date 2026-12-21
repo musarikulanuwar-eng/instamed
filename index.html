@@ -488,11 +488,6 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
     <main>
       <div class="view on" id="homeView">
         <div class="stories" id="storiesTray"></div>
-        <div class="feed-tools">
-          <b style="font-size:17px">Feed</b>
-          <div class="grow"></div>
-          <button class="chip" id="refreshFeedBtn">↻ Refresh</button>
-        </div>
         <div id="suggestBox"></div>
         <div id="feed"></div>
       </div>
@@ -520,10 +515,10 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
         <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.4V20h11.6V9.4"/></svg></span><span class="nav-lbl">Home</span></button>
       <button data-nav="explore" aria-label="Explore">
         <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg></span><span class="nav-lbl">Explore</span></button>
-      <button data-nav="reels" aria-label="Reels">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2h16V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M4.6 5.4 19.2 3l.8 4.4L5.4 9.8z"/><path d="M8.6 4.8l2 4.2M13.4 4.1l2 4.2"/><path d="M10.4 13.2v4l3.6-2z"/></svg></span><span class="nav-lbl">Reels</span></button>
       <button data-nav="create" class="create-fab" aria-label="Create">
         <span class="nav-ico">＋</span><span class="nav-lbl">Create</span></button>
+      <button data-nav="reels" aria-label="Reels">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2h16V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M4.6 5.4 19.2 3l.8 4.4L5.4 9.8z"/><path d="M8.6 4.8l2 4.2M13.4 4.1l2 4.2"/><path d="M10.4 13.2v4l3.6-2z"/></svg></span><span class="nav-lbl">Reels</span></button>
       <button data-nav="profile" aria-label="Profile">
         <span class="nav-ico" id="navAvatar">◉</span><span class="nav-lbl">Profile</span></button>
     </nav>
@@ -1114,7 +1109,7 @@ function showView(name) {
 $$("#bottomNav button").forEach(b => b.onclick = () => showView(b.dataset.nav));
 $("#notifBtn").onclick = () => showView("notif");
 $("#dmBtn").onclick = () => showView("inbox");
-$("#refreshFeedBtn").onclick = () => { toast("Refreshing…"); loadFeed(); };
+const _rf = $("#refreshFeedBtn"); if (_rf) _rf.onclick = () => loadFeed();
 
 async function notify(userId, type, postId, text) {
   if (!userId || userId === me.id || isBlocked(userId)) return;
@@ -1244,9 +1239,6 @@ async function loadFeed() {
   posts = followed.concat(rest);
   if (!posts.length) {
     $("#feed").innerHTML =
-      '<div class="empty soft"><div class="big">🌐</div>' +
-      "No posts yet. You are online — share the first photo with ＋, " +
-      "and invite friends to download InstaMed and follow you.</div>" +
       SAMPLE_POSTS.map(p => postHtml(p, 0, 0)).join("");
     bindPosts($("#feed"), SAMPLE_POSTS);
     return;
