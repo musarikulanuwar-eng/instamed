@@ -340,7 +340,7 @@ body.reels-mode #bottomNav .create-fab .nav-ico{width:auto;height:auto;backgroun
   box-shadow:3px 3px 8px var(--shadow-d),-3px -3px 8px var(--shadow-l)}
 #profileTabs{display:flex;margin:14px 0 0;padding:0;border-radius:0;background:none;box-shadow:none;
   border-top:1px solid var(--surface2)}
-#profileTabs button{flex:1;padding:11px 4px;border-radius:0;font-size:21px;color:var(--muted);
+#profileTabs button{flex:1;padding:10px 4px;border-radius:0;color:var(--muted);display:grid;place-items:center;
   border-bottom:2px solid transparent}
 #profileTabs button.on{background:none;box-shadow:none;color:var(--text);border-bottom-color:var(--text)}
 /* lists / settings / forms */
@@ -2527,10 +2527,10 @@ async function renderProfile(p, root, isOwn) {
     (isOwn ? '<div id="highlightsBox"></div><div id="insightsBox"></div>' : "") +
     (canSee
       ? '<div class="tabs" id="profileTabs">' +
-          '<button data-tab="posts" class="on" aria-label="Posts">▦</button>' +
-          '<button data-tab="reels" aria-label="Reels">▶</button>' +
-          '<button data-tab="tagged" aria-label="Tagged">◎</button>' +
-          (isOwn ? '<button data-tab="saved" aria-label="Saved">🔖</button>' : "") +
+          '<button data-tab="posts" class="on" aria-label="Posts"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="4.6" height="4.6" rx="1"/><rect x="9.7" y="3.4" width="4.6" height="4.6" rx="1"/><rect x="16" y="3.4" width="4.6" height="4.6" rx="1"/><rect x="3.4" y="9.7" width="4.6" height="4.6" rx="1"/><rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1"/><rect x="16" y="9.7" width="4.6" height="4.6" rx="1"/><rect x="3.4" y="16" width="4.6" height="4.6" rx="1"/><rect x="9.7" y="16" width="4.6" height="4.6" rx="1"/><rect x="16" y="16" width="4.6" height="4.6" rx="1"/></svg></button>' +
+          '<button data-tab="reels" aria-label="Reels"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M10.2 8.8v6.4L15.4 12z" fill="currentColor" stroke="none"/></svg></button>' +
+          '<button data-tab="tagged" aria-label="Tagged"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="10" r="2.6"/><path d="M6.8 17.6c1.2-2 3-3 5.2-3s4 1 5.2 3"/></svg></button>' +
+          (isOwn ? '<button data-tab="saved" aria-label="Saved"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.8h11V20L12 15.8 6.5 20z"/></svg></button>' : "") +
         '</div><div class="grid" id="profileGrid"></div>'
       : '<div class="empty soft"><div class="big">🔒</div>' +
         "This account is private.<br>Follow to see their photos and videos.</div>");
