@@ -242,7 +242,7 @@ a{color:var(--red)}
 .empty{margin:26px 18px;padding:30px 24px;text-align:center;color:var(--muted);line-height:1.55;border-radius:28px}
 .empty .big{font-size:44px;margin-bottom:8px}
 .searchbar{margin:6px 18px 12px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0}
 .grid .cell{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface2);padding:0}
 .grid .cell img,.grid .cell video{width:100%;height:100%;object-fit:cover}
 .grid .cell .vid{position:absolute;top:7px;right:9px;color:#fff;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
@@ -257,37 +257,58 @@ a{color:var(--red)}
 .follow-btn.following{background:var(--surface);color:var(--text);
   box-shadow:4px 4px 10px var(--shadow-d),-4px -4px 10px var(--shadow-l)}
 .follow-btn:disabled{opacity:.5}
-/* reels */
-.reel{position:relative;height:calc(100dvh - 96px);scroll-snap-align:start;background:#000;overflow:hidden}
-#reelsFeed{scroll-snap-type:y mandatory;overflow-y:auto;height:calc(100dvh - 96px);scrollbar-width:none}
+/* reels — Instagram style */
+.reel{position:relative;height:calc(100dvh - 62px);scroll-snap-align:start;background:#000;overflow:hidden}
+#reelsFeed{scroll-snap-type:y mandatory;overflow-y:auto;height:calc(100dvh - 62px);scrollbar-width:none;background:#000}
 #reelsFeed::-webkit-scrollbar{display:none}
 .reel video{width:100%;height:100%;object-fit:cover}
-.reel-progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:5}
-.reel-progress i{display:block;height:100%;width:0;background:var(--red)}
-.reel-mute{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:5;
-  height:42px;padding:0 16px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;
-  font-size:14px;font-weight:800;backdrop-filter:blur(8px)}
-.reel-rail{position:absolute;right:12px;bottom:118px;display:flex;flex-direction:column;gap:17px;align-items:center;z-index:4}
-.reel-rail button{color:#fff;font-size:30px;text-shadow:0 3px 12px rgba(0,0,0,.55);
-  display:flex;flex-direction:column;align-items:center;gap:2px}
-.reel-rail small{font-size:12px;font-weight:700}
+.reels-head{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(460px,100vw);
+  z-index:95;display:flex;align-items:center;gap:26px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;
+  color:#fff;font-size:21px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.55);pointer-events:none}
+.reels-head button{pointer-events:auto;color:#fff;font-size:30px;font-weight:300;line-height:1}
+.reels-friends{opacity:.75;pointer-events:auto;cursor:pointer}
+.reel-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25);z-index:5}
+.reel-progress i{display:block;height:100%;width:0;background:#fff}
+.reel-mute{position:absolute;top:calc(58px + env(safe-area-inset-top));right:14px;z-index:5;
+  width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:16px}
+.reel .sample-tag{top:calc(58px + env(safe-area-inset-top));left:14px;background:rgba(0,0,0,.45)}
+.reel-rail{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;gap:20px;align-items:center;z-index:4}
+.reel-rail button{color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.reel-rail button svg{width:30px;height:30px}
+.reel-rail small{font-size:12.5px;font-weight:700}
 .reel-rail .liked{color:var(--red)}
-.reel-meta{position:absolute;left:16px;right:88px;bottom:30px;color:#fff;
-  text-shadow:0 2px 10px rgba(0,0,0,.6);z-index:4}
-.reel-meta .row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
-.reel-meta .uname{font-weight:800}
-.reel-meta .music{font-size:13px;opacity:.92;margin-top:7px;white-space:nowrap;overflow:hidden}
+.reel-rail .liked svg path{fill:var(--red);stroke:var(--red)}
+.reel-meta{position:absolute;left:14px;right:84px;bottom:26px;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.65);z-index:4;font-size:14.5px;line-height:1.35}
+.reel-meta .row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.reel-meta .uname{font-weight:800;font-size:15.5px}
+.reel-meta .follow-btn{background:transparent;border:1.6px solid #fff;color:#fff;
+  padding:6px 16px;border-radius:10px;font-weight:700;box-shadow:none}
+.reel-meta .music{font-size:13px;opacity:.95;margin-top:8px;white-space:nowrap;overflow:hidden}
 .reel-meta .music span{display:inline-block;animation:ticker 9s linear infinite}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-45%)}}
+body.reels-mode{background:#000}
+body.reels-mode #bottomNav{width:min(460px,100vw);bottom:0;border-radius:0;padding:4px 12px calc(4px + env(safe-area-inset-bottom));
+  background:#000;box-shadow:none;border-top:1px solid rgba(255,255,255,.14)}
+body.reels-mode #bottomNav button{color:#fff;height:52px}
+body.reels-mode #bottomNav button.on{background:transparent;box-shadow:none;color:#fff}
+body.reels-mode #bottomNav .create-fab .nav-ico{width:auto;height:auto;background:none;box-shadow:none;
+  color:#fff;font-size:30px;font-weight:300}
 /* profile */
-.profile-head{padding:8px 20px 4px}
-.profile-top{display:flex;align-items:center;gap:18px}
-.stats{display:flex;gap:20px;margin-left:auto;text-align:center}
-.stats b{display:block;font-size:18px}
-.stats span{font-size:12.5px;color:var(--muted)}
-.bio{margin:14px 2px 4px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.profile-head{padding:6px 16px 4px}
+.profile-top{display:flex;align-items:center;gap:22px;margin-top:8px}
+.profile-name{font-size:16.5px;font-weight:800;margin-bottom:12px}
+.profile-userbar{display:flex;align-items:center;gap:14px}
+.profile-userbar .uname-big{font-size:20px;font-weight:800;flex:1;text-align:center}
+.profile-userbar button{font-size:26px;line-height:1;color:var(--text)}
+.stats{display:flex;gap:30px;text-align:left}
+.stats b{display:block;font-size:17px}
+.stats span{font-size:14px;color:var(--text)}
+.bio{margin:14px 0 4px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
 .profile-link{font-weight:700;font-size:14px}
-.profile-btns{display:flex;gap:10px;margin:16px 0 8px}
+.profile-btns{display:flex;gap:8px;margin:16px 0 8px}
+.profile-btns .pill-btn{background:var(--surface2);border-radius:10px;padding:11px 8px;font-weight:700;box-shadow:none;font-size:14.5px}
 .profile-btns button{flex:1;padding-left:8px;padding-right:8px}
 .highlights{display:flex;gap:16px;overflow-x:auto;padding:12px 20px 4px;scrollbar-width:none}
 .highlights::-webkit-scrollbar{display:none}
@@ -295,7 +316,7 @@ a{color:var(--red)}
 .highlight .ring{width:62px;height:62px;margin:0 auto 5px;border-radius:50%;padding:3px;
   background:conic-gradient(from 210deg,#ffb23e,#ff3e7f,#7a3cff,#ffb23e)}
 .highlight .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
-.insights{margin:16px 14px 4px;padding:18px;border-radius:28px}
+.insights{margin:14px 16px 4px;padding:16px 18px;border-radius:16px;background:var(--surface2);box-shadow:none}
 .insights h4{margin:0 0 14px;font-size:15px}
 .insight-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:13.5px}
 .insight-row .lbl{width:118px;flex:none;color:var(--muted);font-weight:700}
@@ -309,6 +330,11 @@ a{color:var(--red)}
   color:var(--muted);font-size:13.5px;white-space:nowrap}
 .tabs button.on{background:var(--surface);color:var(--text);
   box-shadow:3px 3px 8px var(--shadow-d),-3px -3px 8px var(--shadow-l)}
+#profileTabs{display:flex;margin:14px 0 0;padding:0;border-radius:0;background:none;box-shadow:none;
+  border-top:1px solid var(--surface2)}
+#profileTabs button{flex:1;padding:11px 4px;border-radius:0;font-size:21px;color:var(--muted);
+  border-bottom:2px solid transparent}
+#profileTabs button.on{background:none;box-shadow:none;color:var(--text);border-bottom-color:var(--text)}
 /* lists / settings / forms */
 .list-row{display:flex;align-items:center;gap:13px;margin:0 14px 11px;padding:15px 17px;
   border-radius:24px;text-align:left;width:calc(100% - 28px)}
@@ -501,7 +527,13 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
         <div class="grid" id="exploreGrid"></div>
       </div>
 
-      <div class="view" id="reelsView"><div id="reelsFeed"></div></div>
+      <div class="view" id="reelsView">
+        <div class="reels-head">
+          <button id="reelsCreateBtn" aria-label="Create reel">＋</button>
+          <b>Reels</b><span class="reels-friends" id="reelsFriendsBtn">Friends</span>
+        </div>
+        <div id="reelsFeed"></div>
+      </div>
 
       <div class="view" id="createView"></div>
       <div class="view" id="profileView"></div>
@@ -630,22 +662,28 @@ const SAMPLE_POSTS = [
     author:{username:"instamed", full_name:"InstaMed Sample", avatar_url:null} }
 ];
 const SAMPLE_REELS = [
-  { id:"sreel1", sample:true, media_type:"video", media_url:"reels/sample1.mp4",
-    caption:"Sample reel with sound 🔊 — tap the speaker. Upload your own from Create. #reels #nature",
-    author:{username:"instamed", full_name:"InstaMed Sample", avatar_url:null} },
-  { id:"sreel2", sample:true, media_type:"video", media_url:"reels/sample2.mp4",
-    caption:"Sample reel — real reels from everyone will show here. #travel #viral",
-    author:{username:"instamed", full_name:"InstaMed Sample", avatar_url:null} },
-  { id:"sreel3", sample:true, media_type:"video", media_url:"reels/sample3.mp4",
-    caption:"Sample reel — swipe up for more. #instamed #reels",
-    author:{username:"instamed", full_name:"InstaMed Sample", avatar_url:null} },
-  { id:"sreel4", sample:true, media_type:"video", media_url:"reels/sample4.mp4",
-    caption:"Sample reel with music 🎵 #music #assam",
-    author:{username:"instamed", full_name:"InstaMed Sample", avatar_url:null} },
-  { id:"sreel5", sample:true, media_type:"video", media_url:"reels/sample5.mp4",
-    caption:"Sample reel — your video can be here, tap ＋ and choose Reel. #create",
-    author:{username:"instamed", full_name:"InstaMed Sample", avatar_url:null} }
-];
+  ["ananya.art","Golden hour vibes 🌅 #reels #nature"],
+  ["rohan.rides","Road trip diaries 🏍️ #travel #viral"],
+  ["meera.moves","Morning flow ✨ #fitness #reels"],
+  ["kabir.eats","Street food hunt 🍜 #foodie"],
+  ["priya.pixels","City lights 🌃 #photography"],
+  ["arjun.treks","Pahadon ke paar 🏔️ #trek #assam"],
+  ["sana.styles","OOTD check 👗 #fashion"],
+  ["dev.frames","Cinematic shots 🎬 #video"],
+  ["isha.sings","Suron ki duniya 🎵 #music"],
+  ["vikram.fit","No excuses 💪 #gym #fitness"],
+  ["naina.nature","Hariyali 🌿 #nature #peace"],
+  ["rahul.tech","Gadget review 📱 #tech"],
+  ["zoya.bakes","Cake time 🎂 #baking #foodie"],
+  ["aditya.skies","Aasmaan ki sair ☁️ #travel"],
+  ["tara.dances","Dance reel 💃 #dance #viral"]
+].map(([username, caption], i) => ({
+  id:"sreel" + (i+1), sample:true, media_type:"video",
+  media_url:"reels/sample" + (i+1) + ".mp4", caption,
+  author:{ id:"sample-reel-" + (i+1), username, full_name:username + " (Sample)",
+           avatar_url:"https://picsum.photos/seed/instamedface" + (i+1) + "/200/200",
+           sample:true }
+}));
 
 const SAMPLE_STORY_GROUPS = [
   ["ananya.art","Ananya"],["rohan.rides","Rohan"],["meera.moves","Meera"],
@@ -1130,6 +1168,7 @@ function showView(name, push) {
   $$("#bottomNav button").forEach(b =>
     b.classList.toggle("on", b.dataset.nav === name));
   $("#topbar").style.display = name === "reels" ? "none" : "flex";
+  document.body.classList.toggle("reels-mode", name === "reels");
   window.scrollTo(0, 0);
   if (name === "home") loadFeed();
   if (name === "explore") loadExplore();
@@ -1144,6 +1183,10 @@ function showView(name, push) {
 $$("#bottomNav button").forEach(b => b.onclick = () => showView(b.dataset.nav));
 $("#notifBtn").onclick = () => showView("notif");
 $("#dmBtn").onclick = () => showView("inbox");
+const _rc = $("#reelsCreateBtn");
+if (_rc) _rc.onclick = () => { showView("create"); setTimeout(() => setCreateKind("reel"), 30); };
+const _rf2 = $("#reelsFriendsBtn");
+if (_rf2) _rf2.onclick = () => showView("inbox");
 const _rf = $("#refreshFeedBtn"); if (_rf) _rf.onclick = () => loadFeed();
 
 async function notify(userId, type, postId, text) {
@@ -1972,16 +2015,15 @@ async function loadReels() {
     return '<div class="reel" data-reel="' + p.id + '">' +
       '<video src="' + esc(p.media_url) + '" loop muted playsinline preload="metadata"></video>' +
       (p.sample ? '<span class="sample-tag" style="top:calc(14px + env(safe-area-inset-top))">SAMPLE</span>' : "") +
-      '<button class="reel-mute" data-reel-mute aria-label="Sound">🔇 Tap for sound</button>' +
+      '<button class="reel-mute" data-reel-mute aria-label="Sound">🔇</button>' +
       '<div class="reel-rail">' +
         '<button data-reel-like="' + p.id + '" class="' + (liked ? "liked" : "") + '">' +
-          (liked ? "♥" : "♡") + "<small data-reel-likes>" + (lc[p.id] || 0) + "</small></button>" +
-        '<button data-reel-comments="' + p.id + '">💬<small>' + (cc[p.id] || 0) + "</small></button>" +
-        '<button data-reel-share="' + p.id + '">✈<small>Share</small></button>' +
-        '<button data-reel-save="' + p.id + '">' +
-          (savedSet.has(p.id) ? "🔖" : "🏷") + "<small>Save</small></button>" +
-        (p.sample ? "" :
-          '<button data-reel-menu="' + p.id + '">⋯<small>More</small></button>') +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>' + "<small data-reel-likes>" + (lc[p.id] ? lc[p.id] : "Likes") + "</small></button>" +
+        '<button data-reel-comments="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.6c4.7 0 8.4 3.2 8.4 7.2 0 4-3.7 7.2-8.4 7.2-1 0-2-.15-2.9-.44L5 20l1.1-3.1C4.4 15.6 3.6 13.8 3.6 11.8c0-4 3.7-7.2 8.4-7.2z"/></svg><small>' + (cc[p.id] || 0) + "</small></button>" +
+        '<button data-reel-share="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3.5 7.5 7 11"/><path d="M3.5 7.5H16a4 4 0 0 1 4 4v1"/><path d="M17 20l3.5-3.5L17 13"/><path d="M20.5 16.5H8a4 4 0 0 1-4-4v-1"/></svg><small>Share</small></button>' +
+        '<button data-reel-send="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3.6 10.7 13.9"/><path d="M21 3.6 14.2 20.4l-3.5-6.5L4.2 10.4z"/></svg></button>' +
+        '<button data-reel-save="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.8h11V20L12 15.8 6.5 20z"/></svg><small>Save</small></button>' +
+        '<button data-reel-menu="' + p.id + '"><span style="font-size:24px;line-height:1">⋯</span></button>' +
       "</div>" +
       '<div class="reel-meta"><div class="row">' +
         '<button data-open-user="' + (a.id || "") + '">' + avatarHtml(a, 38) + "</button>" +
@@ -2005,18 +2047,20 @@ async function loadReels() {
     const p = byId[b.dataset.reelLike];
     const nowLiked = await toggleLike(p, null);
     b.classList.toggle("liked", !!nowLiked);
-    b.firstChild.textContent = nowLiked ? "♥" : "♡";
+    const _sm = b.querySelector("[data-reel-likes]");
     const counts = await likeCounts([p.id]);
     const small = b.querySelector("[data-reel-likes]");
-    if (small) small.textContent = counts[p.id] || 0;
+    if (small) small.textContent = counts[p.id] ? counts[p.id] : "Likes";
   });
   $$("[data-reel-comments]", feed).forEach(b => b.onclick = () =>
     openComments(byId[b.dataset.reelComments]));
   $$("[data-reel-share]", feed).forEach(b => b.onclick = () =>
     shareSheet(byId[b.dataset.reelShare]));
+  $$("[data-reel-send]", feed).forEach(b => b.onclick = () =>
+    shareSheet(byId[b.dataset.reelSend]));
   $$("[data-reel-save]", feed).forEach(b => b.onclick = async () => {
     await toggleSave(byId[b.dataset.reelSave], null);
-    b.firstChild.textContent = savedSet.has(b.dataset.reelSave) ? "🔖" : "🏷";
+    toast(savedSet.has(b.dataset.reelSave) ? "Saved 🔖" : "Removed from saved");
   });
   $$("[data-reel-menu]", feed).forEach(b => b.onclick = () =>
     postMenu(byId[b.dataset.reelMenu]));
@@ -2042,7 +2086,7 @@ async function loadReels() {
         setTimeout(() => {
           if (Date.now() - lastTap >= 320) {
             v.muted = !v.muted;
-            muteBtn.textContent = v.muted ? "🔇 Tap for sound" : "🔊 Sound on";
+            muteBtn.textContent = v.muted ? "🔇" : "🔊";
             toast(v.muted ? "Muted 🔇" : "Sound on 🔊");
           }
         }, 330);
@@ -2051,7 +2095,7 @@ async function loadReels() {
     });
     muteBtn.onclick = () => {
       v.muted = !v.muted;
-      muteBtn.textContent = v.muted ? "🔇 Tap for sound" : "🔊 Sound on";
+      muteBtn.textContent = v.muted ? "🔇" : "🔊";
     };
     v.addEventListener("timeupdate", () => {
       if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%";
@@ -2322,23 +2366,23 @@ async function renderProfile(p, root, isOwn) {
     : (isOwn ? LS.get("my-link", "") : "");
   root.innerHTML =
     '<div class="profile-head">' +
-      '<div style="display:flex;align-items:center;margin-bottom:10px">' +
+      '<div class="profile-userbar">' +
       (isOwn
-        ? '<b style="font-size:19px">@' + esc(p.username) + "</b>"
-        : '<button class="icon-btn" id="userBack">‹</button>' +
-          '<b style="font-size:19px;margin-left:12px">@' + esc(p.username) + "</b>") +
-      (isOwn
-        ? '<button class="icon-btn" id="profileSettingsBtn" style="margin-left:auto" aria-label="Settings">⚙</button>'
-        : '<button class="icon-btn" id="userMenuBtn" style="margin-left:auto" aria-label="User options">⋯</button>') +
+        ? '<button id="profileCreateBtn" aria-label="Create">＋</button>' +
+          '<span class="uname-big">' + esc(p.username) + ' <small>⌄</small></span>' +
+          '<button id="profileSettingsBtn" aria-label="Settings">☰</button>'
+        : '<button id="userBack" aria-label="Back">‹</button>' +
+          '<span class="uname-big">' + esc(p.username) + "</span>" +
+          '<button id="userMenuBtn" aria-label="User options">⋯</button>') +
       "</div>" +
-      '<div class="profile-top">' + avatarWithDot(p, 92) +
+      '<div class="profile-top">' + avatarWithDot(p, 86) +
+        '<div><div class="profile-name">' + esc(p.full_name || p.username) + "</div>" +
         '<div class="stats">' +
-          "<div><b>" + counts.posts + "</b><span>Posts</span></div>" +
-          '<button data-list="followers"><b>' + counts.followers + "</b><span>Followers</span></button>" +
-          '<button data-list="following"><b>' + counts.following + "</b><span>Following</span></button>" +
-        "</div></div>" +
-      '<div style="margin-top:14px"><b style="font-size:17px">' +
-        esc(p.full_name || p.username) + "</b>" +
+          "<div><b>" + counts.posts + "</b><span>posts</span></div>" +
+          '<button data-list="followers"><b>' + counts.followers + "</b><span>followers</span></button>" +
+          '<button data-list="following"><b>' + counts.following + "</b><span>following</span></button>" +
+        "</div></div></div>" +
+      '<div>' +
         (p.is_private ? ' <span style="color:var(--muted)">🔒 Private</span>' : "") +
         (closeFriends.has(p.id)
           ? ' <span style="color:var(--green);font-weight:800">● Close friend</span>' : "") +
@@ -2353,7 +2397,7 @@ async function renderProfile(p, root, isOwn) {
       (isOwn
         ? '<button class="pill-btn" id="editProfileBtn">Edit profile</button>' +
           '<button class="pill-btn" id="shareProfileBtn">Share profile</button>' +
-          '<button class="pill-btn" id="closeFriendsBtn">💚 Close friends</button>'
+          '<button class="pill-btn" id="closeFriendsBtn">Close friends</button>'
         : '<button class="follow-btn' + (st ? " following" : "") +
             '" id="profileFollowBtn" style="flex:1;padding:14px">' +
             (st === "accepted" ? "Following" : st === "pending" ? "Requested" : "Follow") +
@@ -2363,10 +2407,10 @@ async function renderProfile(p, root, isOwn) {
     (isOwn ? '<div id="highlightsBox"></div><div id="insightsBox"></div>' : "") +
     (canSee
       ? '<div class="tabs" id="profileTabs">' +
-          '<button data-tab="posts" class="on">▦ Posts</button>' +
-          '<button data-tab="reels">▶ Reels</button>' +
-          '<button data-tab="tagged">🏷 Tagged</button>' +
-          (isOwn ? '<button data-tab="saved">🔖 Saved</button>' : "") +
+          '<button data-tab="posts" class="on" aria-label="Posts">▦</button>' +
+          '<button data-tab="reels" aria-label="Reels">▶</button>' +
+          '<button data-tab="tagged" aria-label="Tagged">◎</button>' +
+          (isOwn ? '<button data-tab="saved" aria-label="Saved">🔖</button>' : "") +
         '</div><div class="grid" id="profileGrid"></div>'
       : '<div class="empty soft"><div class="big">🔒</div>' +
         "This account is private.<br>Follow to see their photos and videos.</div>");
@@ -2377,6 +2421,8 @@ async function renderProfile(p, root, isOwn) {
   if (isOwn) {
     $("#editProfileBtn", root).onclick = openEditProfile;
     $("#profileSettingsBtn", root).onclick = () => showView("settings");
+    const _pc = $("#profileCreateBtn", root);
+    if (_pc) _pc.onclick = () => showView("create");
     $("#closeFriendsBtn", root).onclick = openCloseFriends;
     $("#shareProfileBtn", root).onclick = async () => {
       const url = window.location.origin + window.location.pathname +
@@ -2484,7 +2530,7 @@ async function renderHighlights() {
   }).slice(0, 12);
   if (!items.length) { box.innerHTML = ""; return; }
   box.innerHTML =
-    '<div class="section-title" style="margin-bottom:2px">Highlights</div>' +
+    "" +
     '<div class="highlights">' + items.map((s, i) =>
       '<button class="highlight" data-highlight="' + i + '">' +
       '<div class="ring"><img src="' + esc(s.media_url) + '" alt="" loading="lazy"></div>' +
@@ -2512,7 +2558,7 @@ async function renderInsights(counts) {
     ["Comments received", comments]
   ];
   const max = Math.max(1, ...rows.map(r => r[1]));
-  box.innerHTML = '<div class="insights soft"><h4>📊 Your insights</h4>' +
+  box.innerHTML = '<div class="insights"><h4>Your dashboard</h4>' +
     rows.map(([lbl, val]) =>
       '<div class="insight-row"><span class="lbl">' + lbl + "</span>" +
       '<span class="insight-bar"><i style="width:' +
