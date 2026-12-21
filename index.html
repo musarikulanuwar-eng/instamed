@@ -494,6 +494,7 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
 </head>
 <body>
 <div id="splash"><img src="icon.png" alt=""><div class="splash-name">Insta<span>Med</span></div></div>
+<script>setTimeout(function(){var sp=document.getElementById("splash");if(sp){sp.classList.add("gone");setTimeout(function(){sp.remove()},500)}},7000);</script>
 <div id="offlineBar">📴 You are offline — InstaMed will reconnect automatically</div>
 <div id="phone">
 
@@ -629,6 +630,8 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
   <div id="storyRoot"></div>
   <div id="toast" class="glass"></div>
 </div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 /* ================= InstaMed online v2 =================
@@ -3308,8 +3311,6 @@ $("#chatMicBtn").onclick = async () => {
   }
 };
 </script>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ================= SETTINGS ================= */
 function renderSettings() {
