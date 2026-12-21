@@ -439,6 +439,8 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
 .story-foot .field::placeholder{color:rgba(255,255,255,.75)}
 .story-foot button{color:#fff;font-size:27px;flex:none}
 .story-foot button.liked{color:var(--red)}
+.story-foot button.liked svg path{fill:var(--red);stroke:var(--red)}
+.story-foot .field{border-radius:999px;padding:14px 18px}
 .create-preview{margin:4px 20px;border-radius:26px;overflow:hidden;min-height:240px;
   display:grid;place-items:center;text-align:center;color:var(--muted);padding:22px}
 .create-preview img,.create-preview video{width:100%;max-height:420px;object-fit:cover;border-radius:20px}
@@ -1847,7 +1849,7 @@ function openStoryViewer(group, archiveItems) {
       (closeFriends.has(group.author.id)
         ? '<span style="background:var(--green);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800">Close friend</span>' : "") +
       '<span style="opacity:.75;font-size:13px">' + timeAgo(s.created_at) + "</span>" +
-      (group.author.sample ? '<span style="background:rgba(0,0,0,.55);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800">SAMPLE</span>' : "") +
+
       '<button id="storyClose" style="margin-left:auto;color:#fff;font-size:26px">✕</button></div>' +
       '<div class="media"><img src="' + esc(s.media_url) + '" alt="">' +
       '<button id="storyPrev" style="position:absolute;left:0;top:0;bottom:0;width:32%"></button>' +
@@ -1858,11 +1860,10 @@ function openStoryViewer(group, archiveItems) {
           "Your story · visible for 24 hours</span>" +
           '<button id="storyDelete" style="margin-left:auto" aria-label="Delete story">🗑</button></div>'
         : '<div class="story-foot">' +
-          '<input class="field" id="storyReply" placeholder="Reply to ' +
-            esc(group.author.username) + '…">' +
-          '<button id="storyLike" class="' + (liked ? "liked" : "") + '" aria-label="Like story">' +
-            (liked ? "♥" : "♡") + "</button>" +
-          '<button id="storySend" aria-label="Send reply">✈</button></div>') +
+          '<input class="field" id="storyReply" placeholder="Send message">' +
+          '<button id="storyLike" class="' + (liked ? "liked" : "") + '" aria-label="Like story"><svg viewBox="0 0 24 24" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button>' +
+          '<button id="storyComment" aria-label="Comment"><svg viewBox="0 0 24 24" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.6c4.7 0 8.4 3.2 8.4 7.2 0 4-3.7 7.2-8.4 7.2-1 0-2-.15-2.9-.44L5 20l1.1-3.1C4.4 15.6 3.6 13.8 3.6 11.8c0-4 3.7-7.2 8.4-7.2z"/></svg></button>' +
+          '<button id="storySend" aria-label="Send reply"><svg viewBox="0 0 24 24" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3.6 10.7 13.9"/><path d="M21 3.6 14.2 20.4l-3.5-6.5L4.2 10.4z"/></svg></button></div>') +
       "</div>";
     if (!archiveItems)
       sb.from("story_views").upsert({ story_id:s.id, viewer_id:me.id })
@@ -1900,6 +1901,8 @@ function openStoryViewer(group, archiveItems) {
       }
       saveLocal(); render();
     };
+    const cBtn = $("#storyComment");
+    if (cBtn) cBtn.onclick = () => { const i = $("#storyReply"); if (i) i.focus(); };
     const sendBtn = $("#storySend");
     if (sendBtn) sendBtn.onclick = async () => {
       const inp = $("#storyReply");
