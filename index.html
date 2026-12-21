@@ -269,13 +269,13 @@ a{color:var(--red)}
 .reels-friends{opacity:.75;pointer-events:auto;cursor:pointer}
 .reel-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25);z-index:5}
 .reel-progress i{display:block;height:100%;width:0;background:#fff}
-.reel-mute{position:absolute;top:calc(58px + env(safe-area-inset-top));right:14px;z-index:5;
+.reel-mute{display:none;position:absolute;top:calc(58px + env(safe-area-inset-top));right:14px;z-index:5;
   width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:16px}
-.reel .sample-tag{top:calc(58px + env(safe-area-inset-top));left:14px;background:rgba(0,0,0,.45)}
-.reel-rail{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;gap:20px;align-items:center;z-index:4}
+.reel .sample-tag{top:calc(104px + env(safe-area-inset-top));left:14px;background:rgba(0,0,0,.4);font-size:10px;padding:4px 9px}
+.reel-rail{position:absolute;right:10px;bottom:58px;display:flex;flex-direction:column;gap:13px;align-items:center;z-index:4}
 .reel-rail button{color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;
   filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
-.reel-rail button svg{width:30px;height:30px}
+.reel-rail button svg{width:28px;height:28px}
 .reel-rail small{font-size:12.5px;font-weight:700}
 .reel-rail .liked{color:var(--red)}
 .reel-rail .liked svg path{fill:var(--red);stroke:var(--red)}
@@ -1137,7 +1137,7 @@ async function loadMyRelations() {
   followingMap = {};
   (f.data || []).forEach(r => followingMap[r.following_id] = r.status);
   likedSet = new Set((l.data || []).map(r => r.post_id));
-  savedSet = new Set((s.data || []).map(r => r.post_id));
+  savedSet = new Set([...(s.data || []).map(r => r.post_id), ...LS.get("sample-saves", [])]);
 }
 const VIEWS = { home:"homeView", explore:"exploreView", reels:"reelsView",
   create:"createView", profile:"profileView", user:"userView",
@@ -1489,7 +1489,6 @@ function postMenu(p) {
 }
 async function shareSheet(p) {
   if (!p) return;
-  if (p.sample) { toast("Sample post — share works on real posts"); return; }
   const sheet = openSheet("<h3>Share post</h3>" +
     '<button class="menu-item soft" data-s="copy">🔗 Copy link</button>' +
     (navigator.share
@@ -1540,8 +1539,23 @@ async function shareSheet(p) {
     } catch (e) { toast(e.message); }
   });
 }
+const sampleLikes = new Set(LS.get("sample-likes", []));
+LS.get("sample-saves", []).forEach(id => savedSet.add(id));
 async function toggleLike(p, root) {
-  if (!p || p.sample) { toast("Sample post — real posts can be liked"); return; }
+  if (!p) return;
+  if (p.sample) {
+    const now = !sampleLikes.has(p.id);
+    if (now) { sampleLikes.add(p.id); buzz(18); } else sampleLikes.delete(p.id);
+    LS.set("sample-likes", [...sampleLikes]);
+    if (root) {
+      const btn = $("[data-like]", root);
+      if (btn) { btn.classList.toggle("liked", now);
+        btn.textContent = now ? "♥" : "♡"; }
+      const c = $("[data-like-count]", root);
+      if (c) c.textContent = now ? "1 like" : "Be the first to like";
+    }
+    return now;
+  }
   const was = likedSet.has(p.id);
   if (was) {
     likedSet.delete(p.id);
@@ -1566,7 +1580,14 @@ async function toggleLike(p, root) {
   return !was;
 }
 async function toggleSave(p, root) {
-  if (!p || p.sample) { toast("Sample post — real posts can be saved"); return; }
+  if (!p) return;
+  if (p.sample) {
+    const now = !savedSet.has(p.id);
+    if (now) savedSet.add(p.id); else savedSet.delete(p.id);
+    LS.set("sample-saves", [...savedSet].filter(x => String(x).startsWith("s")));
+    toast(now ? "Saved 🔖" : "Removed from Saved");
+    return now;
+  }
   const was = savedSet.has(p.id);
   if (was) {
     savedSet.delete(p.id);
@@ -1596,7 +1617,39 @@ function openSheet(html) {
 function closeSheet() { $("#sheetRoot").innerHTML = ""; }
 async function openComments(p) {
   if (!p) return;
-  if (p.sample) { toast("Sample post — comments work on real posts"); return; }
+  if (p.sample) {
+    const key = "sample-comments-" + p.id;
+    const mine = LS.get(key, []);
+    const preset = [
+      { username:"ananya.art", text:"Bahut badhiya! 🔥" },
+      { username:"rohan.rides", text:"Kya shot hai yaar 😍" },
+      { username:"meera.moves", text:"Loved this ✨" }
+    ];
+    const sheet = openSheet(
+      "<h3>Comments</h3><div id='commentList'></div>" +
+      '<div class="chat-input"><input class="field" id="commentInput" placeholder="Add a comment…">' +
+      '<button class="send-btn" id="commentSend">➤</button></div>');
+    function draw() {
+      $("#commentList", sheet).innerHTML = [...preset, ...mine].map(c =>
+        '<div class="comment"><div class="grow"><b>' + esc(c.username) +
+        "</b> " + linkify(c.text) + "</div></div>").join("");
+    }
+    draw();
+    async function send() {
+      const input = $("#commentInput", sheet);
+      const text = input.value.trim();
+      if (!text) return;
+      mine.push({ username: myProfile.username, text });
+      LS.set(key, mine);
+      input.value = "";
+      draw();
+    }
+    $("#commentSend", sheet).onclick = send;
+    $("#commentInput", sheet).addEventListener("keydown", e => {
+      if (e.key === "Enter") send();
+    });
+    return;
+  }
   const sheet = openSheet(
     "<h3>Comments</h3><div id='commentList'><div class='spinner'></div></div>" +
     '<div class="chat-input"><input class="field" id="commentInput" placeholder="Add a comment…">' +
@@ -2011,14 +2064,14 @@ async function loadReels() {
   const [lc, cc] = await Promise.all([likeCounts(ids), commentCounts(ids)]);
   feed.innerHTML = reels.map(p => {
     const a = p.author || {};
-    const liked = likedSet.has(p.id);
+    const liked = p.sample ? sampleLikes.has(p.id) : likedSet.has(p.id);
     return '<div class="reel" data-reel="' + p.id + '">' +
       '<video src="' + esc(p.media_url) + '" loop muted playsinline preload="metadata"></video>' +
       (p.sample ? '<span class="sample-tag" style="top:calc(14px + env(safe-area-inset-top))">SAMPLE</span>' : "") +
       '<button class="reel-mute" data-reel-mute aria-label="Sound">🔇</button>' +
       '<div class="reel-rail">' +
         '<button data-reel-like="' + p.id + '" class="' + (liked ? "liked" : "") + '">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>' + "<small data-reel-likes>" + (lc[p.id] ? lc[p.id] : "Likes") + "</small></button>" +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>' + "<small data-reel-likes>" + (p.sample && sampleLikes.has(p.id) ? "1" : lc[p.id] ? lc[p.id] : "Likes") + "</small></button>" +
         '<button data-reel-comments="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.6c4.7 0 8.4 3.2 8.4 7.2 0 4-3.7 7.2-8.4 7.2-1 0-2-.15-2.9-.44L5 20l1.1-3.1C4.4 15.6 3.6 13.8 3.6 11.8c0-4 3.7-7.2 8.4-7.2z"/></svg><small>' + (cc[p.id] || 0) + "</small></button>" +
         '<button data-reel-share="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3.5 7.5 7 11"/><path d="M3.5 7.5H16a4 4 0 0 1 4 4v1"/><path d="M17 20l3.5-3.5L17 13"/><path d="M20.5 16.5H8a4 4 0 0 1-4-4v-1"/></svg><small>Share</small></button>' +
         '<button data-reel-send="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3.6 10.7 13.9"/><path d="M21 3.6 14.2 20.4l-3.5-6.5L4.2 10.4z"/></svg></button>' +
@@ -2027,7 +2080,7 @@ async function loadReels() {
       "</div>" +
       '<div class="reel-meta"><div class="row">' +
         '<button data-open-user="' + (a.id || "") + '">' + avatarHtml(a, 38) + "</button>" +
-        '<span class="uname">@' + esc(a.username || "user") + "</span>" +
+        '<span class="uname">' + esc(a.username || "user") + "</span>" +
         (a.id && a.id !== me.id && !followingMap[a.id]
           ? '<button class="follow-btn" data-reel-follow="' + a.id + '">Follow</button>' : "") +
       "</div>" +
@@ -2048,9 +2101,13 @@ async function loadReels() {
     const nowLiked = await toggleLike(p, null);
     b.classList.toggle("liked", !!nowLiked);
     const _sm = b.querySelector("[data-reel-likes]");
-    const counts = await likeCounts([p.id]);
     const small = b.querySelector("[data-reel-likes]");
-    if (small) small.textContent = counts[p.id] ? counts[p.id] : "Likes";
+    if (p.sample) {
+      if (small) small.textContent = nowLiked ? "1" : "Likes";
+    } else {
+      const counts = await likeCounts([p.id]);
+      if (small) small.textContent = counts[p.id] ? counts[p.id] : "Likes";
+    }
   });
   $$("[data-reel-comments]", feed).forEach(b => b.onclick = () =>
     openComments(byId[b.dataset.reelComments]));
