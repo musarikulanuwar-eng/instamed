@@ -107,6 +107,7 @@ a{color:var(--red)}
 .finger-circle{position:absolute;inset:16px;border-radius:50%;background:var(--surface);
   box-shadow:12px 12px 26px var(--shadow-d),-12px -12px 26px var(--shadow-l);
   display:grid;place-items:center;font-size:74px;color:var(--muted)}
+.finger-circle img{width:122px;height:122px;border-radius:34px;object-fit:cover}
 .finger-wrap svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .finger-wrap .ring-bg{fill:none;stroke:var(--surface2);stroke-width:7}
 .finger-wrap .ring-fg{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;
@@ -442,7 +443,7 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
         <circle class="ring-bg" cx="98" cy="98" r="90"></circle>
         <circle class="ring-fg" id="ringFg" cx="98" cy="98" r="90"></circle>
       </svg>
-      <div class="finger-circle" id="fingerIcon">🫆</div>
+      <div class="finger-circle" id="fingerIcon"><img src="login-logo.png" alt="Login"></div>
     </div>
 
     <h1 id="authTitle">Welcome back</h1>
@@ -783,7 +784,7 @@ function setAuthMode(mode) {
   $("#authTitle").textContent =
     mode === "join" ? "Create account" :
     mode === "forgot" ? "Forgot password" : "Welcome back";
-  $("#fingerIcon").textContent = mode === "forgot" ? "✉️" : "🫆";
+  /* login logo stays in the circle for every auth mode */
   moveThumb(); renderAuthStep();
 }
 $("#tabSignin").onclick = () => setAuthMode("signin");
@@ -3303,7 +3304,7 @@ function showResetPassword() {
   $("#app").classList.add("hidden");
   $("#authTitle").textContent = "Set new password";
   $("#authSub").textContent = "Choose a new password for your InstaMed account.";
-  $("#fingerIcon").textContent = "🔑";
+  /* login logo stays in the circle */
   $("#authStep").innerHTML =
     '<div class="step-anim form" style="padding:0">' +
     '<input class="field" type="password" id="resetPw" ' +
