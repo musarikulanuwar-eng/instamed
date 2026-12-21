@@ -1088,7 +1088,26 @@ async function loadMyRelations() {
 const VIEWS = { home:"homeView", explore:"exploreView", reels:"reelsView",
   create:"createView", profile:"profileView", user:"userView",
   notif:"notifView", inbox:"inboxView", settings:"settingsView" };
-function showView(name) {
+let lastUserId = null, chatLayerPushed = false;
+try { history.replaceState({ imView: "home" }, "", "#home"); } catch (e) {}
+window.addEventListener("popstate", e => {
+  const st = e.state || {};
+  if (!$("#chatView").classList.contains("hidden")) {
+    chatLayerPushed = false;
+    closeChat();
+    if (st.imView && st.imView !== currentView) showView(st.imView, false);
+    return;
+  }
+  closeSheet();
+  const sv = $("#storyViewer"); if (sv) sv.remove();
+  const target = st.imView || "home";
+  if (target === "user" && st.userId) { openUser(st.userId, false); return; }
+  showView(target, false);
+});
+function showView(name, push) {
+  if (push !== false && name !== currentView) {
+    try { history.pushState({ imView: name }, "", "#" + name); } catch (e) {}
+  }
   currentView = name;
   Object.entries(VIEWS).forEach(([k, id]) =>
     $("#" + id).classList.toggle("on", k === name));
@@ -2245,7 +2264,7 @@ async function publishCreate() {
 </script>
 <script>
 /* ================= PROFILE ================= */
-async function openUser(userId) {
+async function openUser(userId, push) {
   if (!userId) return;
   if (userId === me.id) { showView("profile"); return; }
   let p = profileCache[userId];
@@ -2254,6 +2273,10 @@ async function openUser(userId) {
     p = cacheProfile(data);
   }
   if (!p) { toast("User not found"); return; }
+  lastUserId = userId;
+  if (push !== false && currentView !== "user") {
+    try { history.pushState({ imView: "user", userId }, "", "#user"); } catch (e) {}
+  }
   currentView = "user";
   Object.entries(VIEWS).forEach(([k, id]) =>
     $("#" + id).classList.toggle("on", k === "user"));
@@ -2826,6 +2849,10 @@ function chatHeadHtml(other, typing) {
     '<div style="color:var(--muted);font-size:12.5px">' + sub + "</div></div>";
 }
 function openChat(conversationId, other) {
+  if (!chatLayerPushed) {
+    try { history.pushState({ imView: currentView, layer: "chat" }, "", "#chat"); } catch (e) {}
+    chatLayerPushed = true;
+  }
   activeChat = { conversationId, other };
   replyTo = null; renderReplyBar();
   $("#app").classList.add("hidden");
@@ -2855,7 +2882,7 @@ function closeChat() {
   refreshBadges();
   if (currentView === "inbox") loadInbox();
 }
-$("#chatBack").onclick = closeChat;
+$("#chatBack").onclick = () => { if (chatLayerPushed) history.back(); else closeChat(); };
 $("#chatMenuBtn").onclick = () => {
   if (!activeChat) return;
   const other = activeChat.other;
