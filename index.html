@@ -479,8 +479,9 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
   <!-- ================= APP ================= -->
   <section id="app" class="hidden">
     <header class="topbar glass" id="topbar">
-      <div class="logo"><img src="icon.png" alt="">Insta<span>Med</span></div>
+      <div class="logo">Insta<span>Med</span></div>
       <button class="icon-btn" id="notifBtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg><span class="badge hidden" id="notifBadge"></span></button>
+      <button class="icon-btn" id="dmBtn" aria-label="Messages"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3.6 10.7 13.9"/><path d="M21 3.6 14.2 20.4l-3.5-6.5L4.2 10.4z"/></svg><span class="badge hidden" id="dmBadge"></span></button>
     </header>
 
     <main>
@@ -1097,6 +1098,7 @@ function showView(name) {
 }
 $$("#bottomNav button").forEach(b => b.onclick = () => showView(b.dataset.nav));
 $("#notifBtn").onclick = () => showView("notif");
+$("#dmBtn").onclick = () => showView("inbox");
 $("#refreshFeedBtn").onclick = () => { toast("Refreshing…"); loadFeed(); };
 
 async function notify(userId, type, postId, text) {
@@ -1123,7 +1125,7 @@ async function refreshBadges() {
       .in("conversation_id", ids).neq("sender_id", me.id).is("read_at", null);
     unread = m.count || 0;
   }
-  [["#navChatBadge"]].forEach(([sel]) => {
+  [["#dmBadge"], ["#navChatBadge"]].forEach(([sel]) => {
     const el = $(sel); if (!el) return;
     el.textContent = unread || ""; el.classList.toggle("hidden", !unread);
   });
