@@ -169,7 +169,10 @@ a{color:var(--red)}
 #bottomNav button{flex:1 1 0;min-width:0;height:54px;border-radius:22px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   color:var(--muted);position:relative;padding:0}
-#bottomNav button .nav-ico{font-size:21px;line-height:1.1}
+#bottomNav button .nav-ico{font-size:21px;line-height:1;display:grid;place-items:center}
+#bottomNav button .nav-ico svg{width:27px;height:27px}
+#bottomNav button .nav-lbl{display:none}
+.logo{font-style:italic;letter-spacing:-.6px}
 #bottomNav button .nav-lbl{font-size:9.5px;font-weight:700;letter-spacing:.2px}
 #bottomNav button.on{color:var(--red);background:var(--surface);
   box-shadow:4px 4px 10px var(--shadow-d),-4px -4px 10px var(--shadow-l)}
@@ -179,10 +182,10 @@ a{color:var(--red)}
   box-shadow:5px 7px 16px rgba(255,46,62,.42)}
 #bottomNav .create-fab .nav-lbl{display:none}
 #bottomNav button.on.create-fab{background:none;box-shadow:none}
-#navAvatar{width:27px;height:27px;border-radius:50%;object-fit:cover;
+#navAvatar{width:30px;height:30px;border-radius:50%;object-fit:cover;
   display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;
   background:linear-gradient(135deg,#ff2e3e,#ff8a3c 55%,#7a3cff)}
-#navChatBadge{top:2px;right:calc(50% - 22px)}
+#navChatBadge{top:4px;right:calc(50% - 24px)}
 .avatar{border-radius:50%;object-fit:cover;flex:none;background:var(--surface2)}
 .avatar-fallback{border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;
   background:linear-gradient(135deg,#ff2e3e,#ff8a3c 55%,#7a3cff)}
@@ -477,9 +480,7 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
   <section id="app" class="hidden">
     <header class="topbar glass" id="topbar">
       <div class="logo"><img src="icon.png" alt="">Insta<span>Med</span></div>
-      <button class="icon-btn" id="themeToggle2" aria-label="Theme">🌙</button>
-      <button class="icon-btn" id="notifBtn" aria-label="Notifications">♡<span class="badge hidden" id="notifBadge"></span></button>
-      <button class="icon-btn" id="dmBtn" aria-label="Messages">✈<span class="badge hidden" id="dmBadge"></span></button>
+      <button class="icon-btn" id="notifBtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg><span class="badge hidden" id="notifBadge"></span></button>
     </header>
 
     <main>
@@ -514,15 +515,15 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 2
 
     <nav id="bottomNav" class="glass" aria-label="Main">
       <button data-nav="home" class="on" aria-label="Home">
-        <span class="nav-ico">⌂</span><span class="nav-lbl">Home</span></button>
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.4V20h11.6V9.4"/></svg></span><span class="nav-lbl">Home</span></button>
       <button data-nav="explore" aria-label="Explore">
-        <span class="nav-ico">⌕</span><span class="nav-lbl">Explore</span></button>
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg></span><span class="nav-lbl">Explore</span></button>
       <button data-nav="reels" aria-label="Reels">
-        <span class="nav-ico">▶</span><span class="nav-lbl">Reels</span></button>
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2h16V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M4.6 5.4 19.2 3l.8 4.4L5.4 9.8z"/><path d="M8.6 4.8l2 4.2M13.4 4.1l2 4.2"/><path d="M10.4 13.2v4l3.6-2z"/></svg></span><span class="nav-lbl">Reels</span></button>
       <button data-nav="create" class="create-fab" aria-label="Create">
         <span class="nav-ico">＋</span><span class="nav-lbl">Create</span></button>
       <button data-nav="inbox" aria-label="Chat">
-        <span class="nav-ico">💬</span><span class="nav-lbl">Chat</span>
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.6c4.7 0 8.4 3.2 8.4 7.2 0 4-3.7 7.2-8.4 7.2-1 0-2-.15-2.9-.44L5 20l1.1-3.1C4.4 15.6 3.6 13.8 3.6 11.8c0-4 3.7-7.2 8.4-7.2z"/><circle cx="8.4" cy="11.9" r=".4" fill="currentColor"/><circle cx="12" cy="11.9" r=".4" fill="currentColor"/><circle cx="15.6" cy="11.9" r=".4" fill="currentColor"/></svg></span><span class="nav-lbl">Chat</span>
         <span class="badge hidden" id="navChatBadge"></span></button>
       <button data-nav="profile" aria-label="Profile">
         <span class="nav-ico" id="navAvatar">◉</span><span class="nav-lbl">Profile</span></button>
@@ -726,7 +727,7 @@ function flipTheme() {
   setThemePref(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 }
 $("#themeToggle").onclick = flipTheme;
-$("#themeToggle2").onclick = flipTheme;
+const _tt2 = $("#themeToggle2"); if (_tt2) _tt2.onclick = flipTheme;
 </script>
 <script>
 /* ================= AUTH =================
@@ -1096,7 +1097,6 @@ function showView(name) {
 }
 $$("#bottomNav button").forEach(b => b.onclick = () => showView(b.dataset.nav));
 $("#notifBtn").onclick = () => showView("notif");
-$("#dmBtn").onclick = () => showView("inbox");
 $("#refreshFeedBtn").onclick = () => { toast("Refreshing…"); loadFeed(); };
 
 async function notify(userId, type, postId, text) {
@@ -1123,8 +1123,8 @@ async function refreshBadges() {
       .in("conversation_id", ids).neq("sender_id", me.id).is("read_at", null);
     unread = m.count || 0;
   }
-  [["#dmBadge"], ["#navChatBadge"]].forEach(([sel]) => {
-    const el = $(sel);
+  [["#navChatBadge"]].forEach(([sel]) => {
+    const el = $(sel); if (!el) return;
     el.textContent = unread || ""; el.classList.toggle("hidden", !unread);
   });
 }
