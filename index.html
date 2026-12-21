@@ -1813,6 +1813,8 @@ async function loadStories() {
       avatarHtml(g.author, 64) + "</div>" + esc(g.author.username) + "</button>";
   }).join("");
   tray.innerHTML = html;
+  tray.scrollLeft = 0;
+  requestAnimationFrame(() => { tray.scrollLeft = 0; });
   $("#myStoryBtn").onclick = () => {
     if (mine) openStoryViewer(mine);
     else { showView("create"); setTimeout(() => setCreateKind("story"), 30); }
